@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aravindhan G M | M.Sc IT Student & Web Developer</title>
+<meta name="description" content="Portfolio of Aravindhan G M — M.Sc IT student at SRCAS Coimbatore and Founder of TheComputingEffect, building web applications, ML security tools, and client projects.">
+<meta name="keywords" content="Aravindhan G M, TheComputingEffect, M.Sc IT, web developer, React developer, Coimbatore, portfolio">
+<meta name="author" content="Aravindhan G M">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Aravindhan G M | Portfolio">
+<meta property="og:description" content="M.Sc IT student & Founder of TheComputingEffect — building real, deployable web products.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%23d4af37%22>A</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#0f1117; --bg-soft:#181b24; --bg-card:#1d2029;
+    --accent:#d4af37; --accent2:#4f6fff;
+    --text:#f5f6fa; --muted:#aab0c0;
+    --border:#2a2e3a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;}
+  h1,h2,h3,h4{font-family:'Poppins',sans-serif;}
+  ::selection{background:var(--accent);color:#0f1117;}
+  ::-webkit-scrollbar{width:8px;}
+  ::-webkit-scrollbar-track{background:var(--bg);}
+  ::-webkit-scrollbar-thumb{background:var(--accent2);border-radius:4px;}
+
+  #particles{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;}
+  .cursor-glow{position:fixed;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle, rgba(212,175,55,0.07), transparent 70%);pointer-events:none;z-index:0;transition:transform .1s ease-out;}
+
+  nav{
+    position:fixed;top:0;width:100%;display:flex;justify-content:space-between;align-items:center;
+    padding:14px 8%;background:rgba(15,17,23,0.9);backdrop-filter:blur(10px);z-index:1000;
+    border-bottom:1px solid var(--border);
+  }
+  nav h2{color:var(--accent);letter-spacing:1px;font-size:1.3rem;}
+  nav ul{display:flex;gap:26px;list-style:none;}
+  nav a{color:var(--muted);text-decoration:none;font-size:0.92rem;transition:.25s;position:relative;padding-bottom:4px;}
+  nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--accent);transition:width .25s ease;}
+  nav a:hover{color:var(--text);}
+  nav a:hover::after,nav a.active::after{width:100%;}
+  nav a.active{color:var(--accent);}
+
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001;}
+  .burger span{width:26px;height:2px;background:var(--text);transition:.3s;}
+  .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .burger.open span:nth-child(2){opacity:0;}
+  .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  .mobile-menu{
+    position:fixed;top:0;right:-100%;width:70%;height:100vh;background:var(--bg-soft);
+    z-index:999;padding:90px 30px;transition:right .4s ease;border-left:1px solid var(--border);
+  }
+  .mobile-menu.active{right:0;}
+  .mobile-menu ul{list-style:none;display:flex;flex-direction:column;gap:24px;}
+  .mobile-menu a{color:var(--text);text-decoration:none;font-size:1.05rem;}
+  .mobile-menu a:hover{color:var(--accent);}
+
+  section{padding:70px 8%;position:relative;z-index:1;}
+  .fade-in{opacity:0;transform:translateY(24px);transition:all .6s ease;}
+  .fade-in.visible{opacity:1;transform:translateY(0);}
+  .stagger > *{opacity:0;transform:translateY(20px);transition:all .5s ease;}
+  .stagger.visible > *{opacity:1;transform:translateY(0);}
+  .stagger.visible > *:nth-child(1){transition-delay:.05s;}
+  .stagger.visible > *:nth-child(2){transition-delay:.12s;}
+  .stagger.visible > *:nth-child(3){transition-delay:.19s;}
+  .stagger.visible > *:nth-child(4){transition-delay:.26s;}
+  .stagger.visible > *:nth-child(5){transition-delay:.33s;}
+  .stagger.visible > *:nth-child(6){transition-delay:.40s;}
+
+  /* HERO */
+  #hero{display:flex;align-items:center;justify-content:space-between;gap:40px;min-height:74vh;padding-top:120px;flex-wrap:wrap;}
+  .hero-text{flex:1;min-width:300px;}
+  .badge{display:inline-block;padding:5px 14px;border:1px solid var(--accent);border-radius:20px;color:var(--accent);font-size:0.78rem;font-family:'Inter',monospace;margin-bottom:14px;animation:pulseBorder 2.5s infinite;}
+  @keyframes pulseBorder{0%,100%{box-shadow:0 0 0 0 rgba(212,175,55,.35);}50%{box-shadow:0 0 0 6px rgba(212,175,55,0);}}
+  #hero h1{font-size:2.9rem;line-height:1.2;font-weight:700;color:var(--text);}
+  #hero h1 span{color:var(--accent);}
+  #hero p.role{font-size:1.15rem;color:var(--accent2);margin-top:10px;font-weight:600;min-height:1.6em;}
+  #hero p.role::after{content:"|";animation:blink 1s infinite;color:var(--accent);}
+  @keyframes blink{50%{opacity:0;}}
+  #hero p.tagline{margin-top:14px;max-width:520px;color:var(--muted);line-height:1.7;font-size:0.98rem;}
+  .btn-group{margin-top:26px;display:flex;gap:16px;flex-wrap:wrap;}
+  .btn{padding:12px 26px;border-radius:8px;text-decoration:none;font-weight:600;transition:.3s;font-size:0.92rem;}
+  .btn-primary{background:var(--accent);color:#0f1117;}
+  .btn-primary:hover{background:#e8c659;transform:translateY(-3px);box-shadow:0 8px 20px rgba(212,175,55,.3);}
+  .btn-outline{border:1px solid var(--accent2);color:var(--accent2);}
+  .btn-outline:hover{background:rgba(79,111,255,0.1);transform:translateY(-3px);}
+
+  .hero-image{flex:0 0 280px;display:flex;justify-content:center;align-items:center;position:relative;opacity:0;transform:scale(.85);animation:popIn .7s ease forwards;animation-delay:.2s;}
+  @keyframes popIn{to{opacity:1;transform:scale(1);}}
+  .hero-image-ring{width:260px;height:260px;border-radius:50%;background:linear-gradient(135deg, var(--accent), var(--accent2));display:flex;align-items:center;justify-content:center;padding:6px;animation:floatY 4s ease-in-out infinite;}
+  @keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+  .hero-image-inner{width:100%;height:100%;border-radius:50%;background:var(--bg-soft);overflow:hidden;display:flex;align-items:center;justify-content:center;}
+  .hero-image-inner img{width:100%;height:100%;object-fit:cover;display:block;}
+  .hero-dot{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--accent);bottom:18px;right:18px;box-shadow:0 0 0 6px rgba(212,175,55,.18);animation:ping 2s infinite;}
+  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(212,175,55,.5);}100%{box-shadow:0 0 0 14px rgba(212,175,55,0);}}
+
+  /* STATS STRIP — fills blank space below hero */
+  .stats-strip{
+    background:var(--bg-soft);border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+    padding:36px 8%;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;
+  }
+  .stats-strip div h3{font-size:2rem;color:var(--accent);}
+  .stats-strip div p{color:var(--muted);font-size:0.85rem;margin-top:4px;}
+
+  h2.section-title{font-size:1.85rem;margin-bottom:30px;color:var(--text);position:relative;display:inline-block;font-weight:600;}
+  h2.section-title::after{content:"";display:block;width:46px;height:3px;background:var(--accent);margin-top:8px;transition:width .4s ease;}
+  h2.section-title:hover::after{width:90px;}
+  .section-sub{color:var(--muted);margin-top:-22px;margin-bottom:34px;max-width:560px;font-size:0.95rem;}
+
+  .about-grid{display:flex;gap:40px;flex-wrap:wrap;}
+  .about-text{flex:1;min-width:280px;color:var(--muted);line-height:1.75;font-size:0.96rem;}
+  .about-text p+p{margin-top:14px;}
+  .about-stats{flex:1;min-width:280px;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start;}
+  .stat-card{background:var(--bg-card);padding:16px;border-radius:12px;border:1px solid var(--border);text-align:center;transition:.3s;}
+  .stat-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 8px 20px rgba(212,175,55,.1);}
+  .stat-card h3{font-size:1.6rem;color:var(--accent);}
+  .stat-card p{color:var(--muted);font-size:0.8rem;margin-top:4px;}
+
+  .skills-grid,.services-grid,.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;}
+  .skill-card,.service-card{background:var(--bg-card);padding:20px;border-radius:12px;border:1px solid var(--border);transition:.3s;}
+  .skill-card:hover,.service-card:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 10px 24px rgba(212,175,55,.12);}
+  .skill-card h4,.service-card h4{color:var(--accent2);margin-bottom:8px;font-size:1rem;font-weight:600;}
+  .skill-card p,.service-card p{color:var(--muted);font-size:0.86rem;line-height:1.55;}
+  .icon-circle{width:38px;height:38px;border-radius:50%;background:rgba(212,175,55,0.12);display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:1.1rem;transition:.3s;}
+  .skill-card:hover .icon-circle,.service-card:hover .icon-circle{transform:rotate(12deg) scale(1.1);}
+
+  /* WHY WORK WITH ME — fills blank space */
+  .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+  .why-card{background:var(--bg-card);border:1px solid var(--border);border-left:3px solid var(--accent);padding:22px;border-radius:10px;transition:.3s;}
+  .why-card:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(0,0,0,.25);}
+  .why-card h4{color:var(--text);font-size:1rem;margin-bottom:8px;}
+  .why-card p{color:var(--muted);font-size:0.87rem;line-height:1.6;}
+
+  .project-card{background:var(--bg-card);border-radius:14px;overflow:hidden;border:1px solid var(--border);transition:.3s;display:flex;flex-direction:column;}
+  .project-card:hover{border-color:var(--accent2);transform:translateY(-6px);box-shadow:0 12px 28px rgba(79,111,255,.15);}
+  .project-head{padding:18px 18px 0;}
+  .project-head h3{color:var(--text);font-size:1.1rem;font-weight:600;}
+  .project-tag{display:inline-block;margin-top:6px;font-size:0.68rem;color:var(--accent);border:1px solid var(--accent);padding:2px 9px;border-radius:20px;}
+  .project-card p{padding:10px 18px;color:var(--muted);font-size:0.87rem;line-height:1.6;flex:1;}
+  .project-stack{padding:0 18px 18px;font-size:0.78rem;color:var(--accent2);font-family:monospace;}
+
+  .timeline{border-left:2px solid var(--border);padding-left:28px;position:relative;}
+  .timeline-item{margin-bottom:26px;position:relative;}
+  .timeline-item::before{content:"";position:absolute;left:-36px;top:4px;width:11px;height:11px;border-radius:50%;background:var(--accent);transition:.3s;}
+  .timeline-item:hover::before{transform:scale(1.4);box-shadow:0 0 0 6px rgba(212,175,55,.2);}
+  .timeline-item h4{color:var(--text);font-size:1rem;font-weight:600;}
+  .timeline-item span{color:var(--accent2);font-size:0.78rem;font-family:monospace;}
+  .timeline-item p{color:var(--muted);margin-top:4px;font-size:0.87rem;}
+
+  .edu-cert-grid{display:flex;gap:40px;flex-wrap:wrap;margin-top:36px;}
+  .edu-cert-grid > div{flex:1;min-width:260px;}
+  .edu-cert-grid h3{color:var(--accent2);margin-bottom:12px;font-size:1.05rem;}
+  .cert-list{list-style:none;color:var(--muted);line-height:1.95;font-size:0.88rem;}
+  .cert-list li::before{content:"▹ ";color:var(--accent);}
+
+  #contact{text-align:center;padding-bottom:50px;}
+  .contact-links{display:flex;justify-content:center;gap:18px;margin-top:22px;flex-wrap:wrap;}
+  .contact-links a{color:var(--text);text-decoration:none;padding:10px 20px;border:1px solid var(--border);border-radius:8px;transition:.3s;font-size:0.9rem;}
+  .contact-links a:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px);}
+
+  footer{text-align:center;padding:22px;color:var(--muted);font-size:0.82rem;border-top:1px solid var(--border);position:relative;z-index:1;}
+
+  #toTop{position:fixed;bottom:24px;right:24px;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#0f1117;display:flex;align-items:center;justify-content:center;font-size:1.2rem;cursor:pointer;border:none;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:900;}
+  #toTop.show{opacity:1;pointer-events:auto;}
+  #toTop:hover{transform:translateY(-3px) scale(1.05);}
+
+  @media(max-width:768px){
+    nav ul{display:none;} .burger{display:flex;}
+    #hero h1{font-size:2.1rem;} section{padding:55px 6%;}
+    #hero{min-height:auto;padding-top:110px;flex-direction:column-reverse;text-align:center;}
+    .hero-image{margin-bottom:10px;} .hero-image-ring{width:200px;height:200px;}
+    .btn-group{justify-content:center;}
+    .cursor-glow{display:none;}
+    .stats-strip{grid-template-columns:repeat(2,1fr);}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<nav>
+  <h2>AGM</h2>
+  <ul id="navLinks">
+    <li><a href="#hero" class="active">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div>
+
+<section id="hero">
+  <div class="hero-text">
+    <span class="badge">Available for freelance work</span>
+    <h1>Hi, I'm <span>Aravindhan G M</span></h1>
+    <p class="role" id="typeRole"></p>
+    <p class="tagline">I build real, deployable web products — blending postgraduate IT research with hands-on freelance development. Currently exploring full-stack development, ML-driven security tools, and client-ready React applications.</p>
+    <div class="btn-group">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-image">
+    <div class="hero-image-ring">
+      <div class="hero-image-inner">
+        <img src="profile.jpg" alt="Aravindhan G M"
+             onerror="this.src='https://images.unsplash.com/photo-1633332755192-727a05c4013d?w=400&h=400&fit=crop'">
+      </div>
+    </div>
+    <div class="hero-dot"></div>
+  </div>
+</section>
+
+<div class="stats-strip stagger">
+  <div><h3 class="counter" data-target="2">0</h3><p>Client Projects</p></div>
+  <div><h3 class="counter" data-target="5">0</h3><p>Tech Stacks</p></div>
+  <div><h3 class="counter" data-target="8">0</h3><p>Weeks of Roadmap Built</p></div>
+  <div><h3>M.Sc</h3><p>IT, SRCAS Coimbatore</p></div>
+</div>
+
+<section id="about" class="fade-in">
+  <h2 class="section-title">About Me</h2>
+  <p class="section-sub">A bit of background on who I am and what drives me.</p>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm an M.Sc Information Technology postgraduate student at SRCAS, Coimbatore, with a practical, build-first approach to learning. Alongside academics, I run <strong style="color:var(--text);">TheComputingEffect</strong>, a web development startup where I take on client projects, handle full Git-based workflows, and deploy production-ready React applications.</p>
+      <p>My interests span full-stack web development, cybersecurity-driven ML systems, and helping small businesses get a strong digital presence — from concept to deployment. I'm based in Coimbatore, Tamil Nadu, and open to remote freelance opportunities.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card"><h3>2+</h3><p>Client Projects Delivered</p></div>
+      <div class="stat-card"><h3>5+</h3><p>Tech Stacks Explored</p></div>
+      <div class="stat-card"><h3>1</h3><p>ML Security System Built</p></div>
+      <div class="stat-card"><h3>∞</h3><p>Curiosity to Build</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="fade-in">
+  <h2 class="section-title">Skills &amp; Tools</h2>
+  <p class="section-sub">Technologies I use to take projects from idea to deployment.</p>
+  <div class="skills-grid stagger">
+    <div class="skill-card"><div class="icon-circle">🖥️</div><h4>Frontend</h4><p>HTML, CSS, JavaScript, React (Vite-based apps)</p></div>
+    <div class="skill-card"><div class="icon-circle">⚙️</div><h4>Backend</h4><p>Python, Flask, REST APIs</p></div>
+    <div class="skill-card"><div class="icon-circle">🤖</div><h4>Data &amp; ML</h4><p>Scikit-learn, Random Forest, XGBoost, LSTM, Prophet</p></div>
+    <div class="skill-card"><div class="icon-circle">🗄️</div><h4>Database</h4><p>MySQL, data modeling</p></div>
+    <div class="skill-card"><div class="icon-circle">☁️</div><h4>DevOps &amp; Hosting</h4><p>Git/GitHub workflows, Hostinger, DigitalOcean</p></div>
+    <div class="skill-card"><div class="icon-circle">🛠️</div><h4>Tools</h4><p>VS Code, Postman, Figma basics</p></div>
+  </div>
+</section>
+
+<section id="services" class="fade-in">
+  <h2 class="section-title">What I Offer</h2>
+  <p class="section-sub">Services I provide for clients and collaborators.</p>
+  <div class="services-grid stagger">
+    <div class="service-card"><div class="icon-circle">🌐</div><h4>Website Development</h4><p>Responsive, fast-loading business websites built with React/Vite, from design to deployment.</p></div>
+    <div class="service-card"><div class="icon-circle">🔐</div><h4>Security & ML Tools</h4><p>Custom monitoring and risk-scoring tools using machine learning for practical security use cases.</p></div>
+    <div class="service-card"><div class="icon-circle">🚀</div><h4>Deployment & Hosting Setup</h4><p>End-to-end hosting setup and Git-based deployment pipelines for client projects.</p></div>
+  </div>
+
+  <div style="margin-top:50px;">
+    <h2 class="section-title" style="font-size:1.5rem;">Why Work With Me</h2>
+    <div class="why-grid stagger">
+      <div class="why-card"><h4>Hands-On Builder</h4><p>I don't just study concepts — I implement them in real projects, from Git workflows to deployment.</p></div>
+      <div class="why-card"><h4>End-to-End Ownership</h4><p>From requirement gathering to hosting setup, I handle the full project lifecycle.</p></div>
+      <div class="why-card"><h4>Research-Backed Approach</h4><p>My academic background in IT means solutions are grounded in solid technical reasoning.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="fade-in">
+  <h2 class="section-title">Featured Projects</h2>
+  <p class="section-sub">A selection of academic and client work I've built recently.</p>
+  <div class="projects-grid stagger">
+    <div class="project-card">
+      <div class="project-head"><h3>Dark Web Monitoring &amp; Alert System</h3><span class="project-tag">PG Mini Project</span></div>
+      <p>A cybersecurity tool that monitors data breaches using HaveIBeenPwned API integration, Pastebin scraping, SHA-256 hashing, and a Random Forest model for ML-based risk scoring. Includes automated email alerts via Gmail SMTP.</p>
+      <div class="project-stack">Python · Flask · MySQL · Scikit-learn</div>
+    </div>
+    <div class="project-card">
+      <div class="project-head"><h3>CJSolutions Website</h3><span class="project-tag">Client Project</span></div>
+      <p>A modern business website built and version-controlled end-to-end, from repo setup to deployment, under the TheComputingEffect GitHub organization.</p>
+      <div class="project-stack">React · Vite · Git</div>
+    </div>
+    <div class="project-card">
+      <div class="project-head"><h3>MissIndia Website</h3><span class="project-tag">Client Project</span></div>
+      <p>A Vite-based React application developed with a complete Git workflow — branching, commits, and collaborative pushes — delivered as a client-ready product.</p>
+      <div class="project-stack">React · Vite · GitHub</div>
+    </div>
+    <div class="project-card">
+      <div class="project-head"><h3>Demand Forecasting (Logistics ML)</h3><span class="project-tag">Academic Research</span></div>
+      <p>Explored predictive modeling for logistics demand forecasting using ensemble and time-series methods, covering feature engineering and rigorous evaluation metrics.</p>
+      <div class="project-stack">Random Forest · XGBoost · LSTM · Prophet</div>
+    </div>
+  </div>
+</section>
+
+<section id="journey" class="fade-in">
+  <h2 class="section-title">My Journey</h2>
+  <p class="section-sub">How I got here, step by step.</p>
+  <div class="timeline">
+    <div class="timeline-item"><span>2024 — Present</span><h4>Founder, TheComputingEffect</h4><p>Building and delivering client web projects, exploring freelancing platforms and local business outreach for client acquisition.</p></div>
+    <div class="timeline-item"><span>PG Mini Project</span><h4>Dark Web Monitoring System</h4><p>Designed and built a full-stack ML-powered cybersecurity alert system from scratch.</p></div>
+    <div class="timeline-item"><span>Foundations</span><h4>Front-End Development Roadmap</h4><p>Started with semantic HTML &amp; CSS fundamentals, following a structured 8-week job-readiness roadmap.</p></div>
+    <div class="timeline-item"><span>Currently</span><h4>M.Sc IT, SRCAS Coimbatore</h4><p>Pursuing postgraduate studies in Information Technology while building real-world products in parallel.</p></div>
+  </div>
+
+  <div class="edu-cert-grid">
+    <div>
+      <h3>Education</h3>
+      <p style="color:var(--muted);line-height:1.7;">
+        <strong style="color:var(--text);">M.Sc Information Technology</strong><br>SRCAS, Coimbatore — In Progress<br><br>
+        <strong style="color:var(--text);">B.Sc Computer Science / IT</strong><br>Foundation studies completed
+      </p>
+    </div>
+    <div>
+      <h3>Highlights</h3>
+      <ul class="cert-list">
+        <li>Built full-stack ML security system as PG project</li>
+        <li>Delivered live client websites end-to-end</li>
+        <li>Hands-on with Git workflows & deployment pipelines</li>
+        <li>Self-taught front-end fundamentals via structured roadmap</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="fade-in">
+  <h2 class="section-title">Let's Connect</h2>
+  <p style="color:var(--muted);max-width:500px;margin:0 auto;">Open to freelance projects, collaborations, and opportunities in web development &amp; tech.</p>
+  <div class="contact-links">
+    <a href="mailto:youremail@example.com">📧 Email</a>
+    <a href="https://github.com/TheComputingEffect" target="_blank">💻 GitHub</a>
+    <a href="#" target="_blank">🔗 LinkedIn</a>
+  </div>
+</section>
+
+<footer>&copy; <span id="year"></span> Aravindhan G M — Built with code, not templates.</footer>
+
+<button id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => { burger.classList.toggle('open'); mobileMenu.classList.toggle('active'); });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mobileMenu.classList.remove('active'); burger.classList.remove('open'); }));
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in, .stagger').forEach(el => observer.observe(el));
+
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('#navLinks a');
+  const navObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => link.classList.remove('active'));
+        const active = document.querySelector(`#navLinks a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(sec => navObserver.observe(sec));
+
+  const toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', () => toTop.classList.toggle('show', window.scrollY > 400));
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  const roles = [
+    "M.Sc IT Student & Founder, TheComputingEffect",
+    "Full-Stack Web Developer",
+    "Building ML-Powered Security Tools",
+    "Turning Ideas Into Deployed Products"
+  ];
+  const typeEl = document.getElementById('typeRole');
+  let rIdx = 0, cIdx = 0, deleting = false;
+  function typeLoop(){
+    const current = roles[rIdx];
+    if (!deleting){
+      typeEl.textContent = current.slice(0, cIdx+1);
+      cIdx++;
+      if (cIdx === current.length){ deleting = true; setTimeout(typeLoop, 1500); return; }
+    } else {
+      typeEl.textContent = current.slice(0, cIdx-1);
+      cIdx--;
+      if (cIdx === 0){ deleting = false; rIdx = (rIdx+1) % roles.length; }
+    }
+    setTimeout(typeLoop, deleting ? 35 : 55);
+  }
+  typeLoop();
+
+  const counters = document.querySelectorAll('.counter');
+  const counterObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        const el = entry.target;
+        const target = +el.dataset.target;
+        let count = 0;
+        const step = Math.max(1, target / 30);
+        const tick = () => {
+          count += step;
+          if (count >= target){ el.textContent = target + "+"; }
+          else { el.textContent = Math.floor(count); requestAnimationFrame(tick); }
+        };
+        tick();
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => counterObserver.observe(c));
+
+  const glow = document.getElementById('cursorGlow');
+  window.addEventListener('mousemove', e => { glow.style.transform = `translate(${e.clientX - 150}px, ${e.clientY - 150}px)`; });
+
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  function resize(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+  const particles = Array.from({length: 50}, () => ({
+    x: Math.random()*canvas.width, y: Math.random()*canvas.height,
+    r: Math.random()*1.6+0.5, dx: (Math.random()-0.5)*0.25, dy: (Math.random()-0.5)*0.25,
+    c: Math.random() > 0.5 ? '212,175,55' : '79,111,255'
+  }));
+  function animateParticles(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p => {
+      p.x += p.dx; p.y += p.dy;
+      if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+      if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(${p.c},0.35)`; ctx.fill();
+    });
+    requestAnimationFrame(animateParticles);
+  }
+  animateParticles();
+</script>
+
+</body>
+</html>
